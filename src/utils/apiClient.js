@@ -1,4 +1,3 @@
-// API Client for REST API at http://127.0.0.1:5000
 import axios from 'axios';
 
 // Base API URL
