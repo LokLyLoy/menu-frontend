@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "PnV Menu",
-  description: "PnV Menu",
+  title: "PnV Skincare Menu",
+  description: "Beautiful interactive skincare treatment menu and admin dashboard for PNV Skincare Clinic.",
 };
 
 export default function RootLayout({ children }) {
@@ -24,7 +24,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="icon" href="/img/logo.png" />
       </head>
-      <body className="bg-white text-gray-900 font-sans">
+      <body className="bg-gradient-to-b from-pink-50/40 via-white to-white text-slate-900 font-sans">
         <LoadingBar />
         <PageTransition>
           {children}

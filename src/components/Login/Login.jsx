@@ -46,19 +46,21 @@ export default function LoginForm() {
     };
 
     return (
-        <div className="w-full max-w-md bg-white rounded-3xl shadow-lg p-8 border border-gray-100 mx-auto mt-16">
+        <div className="w-full max-w-md bg-white/95 rounded-3xl shadow-lg shadow-pink-50 p-8 border border-pink-50 mx-auto mt-16">
             {/* Header */}
             <div className="text-center mb-8">
-                <div className="w-12 h-12 bg-gray-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <div className="w-12 h-12 bg-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md shadow-pink-100">
                     <Lock className="w-6 h-6 text-white" />
                 </div>
-                <h1 className="text-2xl font-bold text-gray-900">Admin Login</h1>
-                <p className="text-gray-500 mt-2 text-sm">Access your admin dashboard</p>
+                <h1 className="text-2xl font-bold text-slate-900">Admin login</h1>
+                <p className="text-slate-500 mt-2 text-sm">
+                    Secure access to your skincare menu dashboard.
+                </p>
             </div>
 
             {/* Error */}
             {error && (
-                <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg mb-6 text-center font-medium">
+                <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-lg mb-6 text-center font-medium">
                     {error}
                 </div>
             )}
@@ -66,15 +68,15 @@ export default function LoginForm() {
             <form onSubmit={handleLogin} className="space-y-6">
                 {/* Username */}
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Username</label>
+                    <label className="text-sm font-medium text-slate-700">Username</label>
                     <div className="relative">
             <span className="absolute inset-y-0 left-0 flex items-center pl-3">
-              <User className="w-5 h-5 text-gray-400" />
+              <User className="w-5 h-5 text-slate-400" />
             </span>
                         <input
                             type="text"
                             placeholder="Enter your username"
-                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-400 focus:border-gray-400 transition-all"
+                            className="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:border-pink-300 transition-all bg-white/90"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             required
@@ -84,15 +86,15 @@ export default function LoginForm() {
 
                 {/* Password */}
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Password</label>
+                    <label className="text-sm font-medium text-slate-700">Password</label>
                     <div className="relative">
             <span className="absolute inset-y-0 left-0 flex items-center pl-3">
-              <Lock className="w-5 h-5 text-gray-400" />
+              <Lock className="w-5 h-5 text-slate-400" />
             </span>
                         <input
                             type={showPassword ? "text" : "password"}
                             placeholder="••••••••"
-                            className="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-400 focus:border-gray-400 transition-all"
+                            className="w-full pl-10 pr-12 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:border-pink-300 transition-all bg-white/90"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
@@ -100,7 +102,7 @@ export default function LoginForm() {
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 transition-colors"
+                            className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 transition-colors"
                         >
                             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                         </button>
@@ -111,7 +113,7 @@ export default function LoginForm() {
                 <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-3 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                    className="w-full bg-slate-900 hover:bg-pink-600 text-white font-medium py-3 rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 shadow-sm"
                 >
                     {isLoading ? (
                         <>
@@ -124,7 +126,7 @@ export default function LoginForm() {
                 </button>
             </form>
 
-            <p className="text-sm text-gray-400 text-center mt-6">
+            <p className="text-xs text-slate-400 text-center mt-6">
                 © 2025 PNV Skincare Center. All rights reserved.
             </p>
         </div>

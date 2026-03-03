@@ -182,11 +182,28 @@ export default function ListCategory() {
             )}
 
             {/* Main content */}
-            <main className="flex-1 p-6 md:ml-64 bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+            <main className="flex-1 p-6 md:ml-64 bg-gradient-to-br from-pink-50/60 via-white to-slate-50 min-h-screen">
                 {/* Header */}
-                <div className="mb-8">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">Manage Categories</h1>
-                    <p className="text-gray-600">Organize your services with categories</p>
+                <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                    <div>
+                        <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-pink-500">
+                            Skincare Menu · Admin
+                        </p>
+                        <h1 className="mt-1 text-3xl font-semibold text-slate-900 tracking-tight">
+                            Manage treatment categories
+                        </h1>
+                        <p className="mt-2 text-sm text-slate-500 max-w-xl">
+                            Curate facial, peel and advanced skincare categories so your clients can
+                            easily browse your online treatment menu.
+                        </p>
+                    </div>
+                    <div className="inline-flex items-center gap-2 rounded-full bg-white/80 border border-pink-100 px-3 py-1 shadow-sm">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        <span className="text-[11px] font-medium text-slate-600">
+                            {categories.length}{" "}
+                            {categories.length === 1 ? "category" : "categories"} live in your menu
+                        </span>
+                    </div>
                 </div>
 
                 {/* Search + Add Button */}
@@ -200,14 +217,14 @@ export default function ListCategory() {
                             placeholder="Search by category name..."
                             value={searchTerm}
                             onChange={handleSearch}
-                            className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl shadow-sm placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                            className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl shadow-sm placeholder-slate-400 bg-white/80 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all duration-200"
                             disabled={loading || actionLoading}
                         />
                     </div>
 
                     <Link href="/admin/add-category">
                         <button
-                            className="flex items-center gap-2 px-6 py-3 bg-gray-800 text-white font-medium rounded-xl hover:bg-gray-700 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="flex items-center gap-2 px-6 py-3 bg-slate-900 text-white font-medium rounded-xl hover:bg-pink-600 transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                             disabled={loading || actionLoading}
                         >
                             <Plus className="w-5 h-5" />
@@ -216,34 +233,34 @@ export default function ListCategory() {
                     </Link>
 
                     {(loading || actionLoading) && (
-                        <div className="flex items-center gap-2 text-blue-600">
-                            <div className="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-                            <span className="text-sm font-medium">Loading...</span>
+                        <div className="flex items-center gap-2 text-pink-600">
+                            <div className="w-5 h-5 border-2 border-pink-500 border-t-transparent rounded-full animate-spin"></div>
+                            <span className="text-sm font-medium">Updating categories…</span>
                         </div>
                     )}
                 </div>
 
                 {/* Categories Table */}
-                <div className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                <div className="bg-white/90 rounded-2xl shadow-lg shadow-pink-50 border border-slate-200/60 overflow-hidden backdrop-blur-sm">
                     {loading ? (
                         <div className="p-12 text-center">
                             <div className="flex flex-col items-center">
-                                <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
-                                <p className="text-gray-600 font-medium">Loading categories...</p>
+                                <div className="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                                <p className="text-slate-600 font-medium">Loading skincare categories…</p>
                             </div>
                         </div>
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full">
-                                <thead className="bg-gradient-to-r from-gray-50 to-gray-100">
+                                <thead className="bg-gradient-to-r from-pink-50/80 via-white to-slate-50">
                                     <tr>
-                                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">№</th>
-                                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Category Name</th>
-                                        <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Description</th>
-                                        <th className="px-6 py-4 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider">Actions</th>
+                                        <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-[0.18em]">№</th>
+                                        <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-[0.18em]">Category</th>
+                                        <th className="px-6 py-4 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-[0.18em]">Description</th>
+                                        <th className="px-6 py-4 text-center text-[11px] font-semibold text-slate-500 uppercase tracking-[0.18em]">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody className="bg-white divide-y divide-gray-200">
+                                <tbody className="bg-white divide-y divide-slate-100">
                                     {currentCategories.length > 0 ? (
                                         currentCategories.map((category, index) => (
                                             <motion.tr 
@@ -251,17 +268,17 @@ export default function ListCategory() {
                                                 initial={{ opacity: 0, y: 20 }}
                                                 animate={{ opacity: 1, y: 0 }}
                                                 transition={{ duration: 0.2, delay: index * 0.05 }}
-                                                className="hover:bg-gray-50 transition-colors duration-200"
+                                                className="hover:bg-pink-50/40 transition-colors duration-200"
                                             >
-                                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">
                                                     {startIndex + index + 1}
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
-                                                    <div className="text-sm font-semibold text-gray-900">
+                                                    <div className="text-sm font-semibold text-slate-900">
                                                         <AutoFontText text={category.name} />
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-4 text-sm text-gray-500 max-w-xs">
+                                                <td className="px-6 py-4 text-sm text-slate-500 max-w-xs">
                                                     <div className="truncate">
                                                         <AutoFontText text={category.description || "No description"} />
                                                     </div>
@@ -270,7 +287,7 @@ export default function ListCategory() {
                                                     <div className="flex items-center justify-center gap-2">
                                                         <button
                                                             onClick={() => handleView(category)}
-                                                            className="p-2 rounded-lg hover:bg-blue-100 text-blue-600 transition-colors duration-200"
+                                                            className="p-2 rounded-lg hover:bg-pink-50 text-pink-600 transition-colors duration-200"
                                                             disabled={actionLoading}
                                                             title="View Details"
                                                         >
@@ -278,7 +295,7 @@ export default function ListCategory() {
                                                         </button>
                                                         <Link href={`/admin/edit-category/${category.id}`}>
                                                             <button 
-                                                                className="p-2 rounded-lg hover:bg-green-100 text-green-600 transition-colors duration-200"
+                                                                className="p-2 rounded-lg hover:bg-emerald-50 text-emerald-600 transition-colors duration-200"
                                                                 title="Edit Category"
                                                             >
                                                                 <Pencil className="w-4 h-4" />
@@ -286,7 +303,7 @@ export default function ListCategory() {
                                                         </Link>
                                                         <button
                                                             onClick={() => handleDeleteClick(category.id)}
-                                                            className="p-2 rounded-lg hover:bg-red-100 text-red-600 transition-colors duration-200"
+                                                            className="p-2 rounded-lg hover:bg-rose-50 text-rose-600 transition-colors duration-200"
                                                             disabled={actionLoading}
                                                             title="Delete Category"
                                                         >
@@ -299,12 +316,14 @@ export default function ListCategory() {
                                     ) : (
                                         <tr>
                                             <td colSpan="4" className="px-6 py-12 text-center">
-                                                <div className="flex flex-col items-center">
-                                                    <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                                                        <Search className="w-8 h-8 text-gray-400" />
+                                                    <div className="flex flex-col items-center">
+                                                    <div className="w-16 h-16 bg-pink-50 rounded-full flex items-center justify-center mb-4">
+                                                        <Search className="w-8 h-8 text-pink-300" />
                                                     </div>
-                                                    <h3 className="text-lg font-medium text-gray-900 mb-2">No categories found</h3>
-                                                    <p className="text-gray-500">Try adjusting your search criteria or add a new category.</p>
+                                                    <h3 className="text-lg font-medium text-slate-900 mb-2">No skincare categories found</h3>
+                                                    <p className="text-slate-500 text-sm max-w-sm mx-auto">
+                                                        Refine your search or create a new treatment category to organize your online menu.
+                                                    </p>
                                                 </div>
                                             </td>
                                         </tr>
@@ -348,36 +367,39 @@ export default function ListCategory() {
                 {selectedCategory && (
                     <div className="space-y-6">
                         {/* Category Header */}
-                        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 border border-blue-100">
-                            <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                        <div className="bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50 rounded-xl p-6 border border-pink-100/70">
+                            <h3 className="text-2xl font-bold text-slate-900 mb-2">
                                 <AutoFontText text={selectedCategory.name} />
                             </h3>
                             <div className="flex items-center gap-2">
-                                <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
-                                    📁 Category
+                                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-pink-100 text-pink-800">
+                                    📁 Skincare category
                                 </span>
                             </div>
                         </div>
 
                         {/* Description */}
-                        <div className="bg-white border border-gray-200 rounded-xl p-6">
-                            <h4 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                                📝 Description
+                        <div className="bg-white border border-slate-200 rounded-xl p-6">
+                            <h4 className="text-lg font-semibold text-slate-900 mb-3 flex items-center gap-2">
+                                📝 Category description
                             </h4>
-                            <p className="text-gray-600 leading-relaxed">
-                                <AutoFontText text={selectedCategory.description || "No description provided for this category."} />
+                            <p className="text-slate-600 leading-relaxed text-sm">
+                                <AutoFontText text={selectedCategory.description || "No description has been added for this skincare category yet."} />
                             </p>
                         </div>
 
                         {/* Additional Info */}
-                        <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
-                            <h4 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                                ℹ️ Information
+                        <div className="bg-slate-50 rounded-xl p-6 border border-slate-200">
+                            <h4 className="text-lg font-semibold text-slate-900 mb-3 flex items-center gap-2">
+                                ℹ️ Category insights
                             </h4>
                             <div className="grid grid-cols-1 gap-4">
                                 <div>
-                                    <span className="text-sm font-medium text-gray-500">Services in this Category:</span>
-                                    <p className="text-gray-900 font-semibold text-sm">{servicesCount[selectedCategory.id] || 0} services</p>
+                                    <span className="text-sm font-medium text-slate-500">Treatments in this skincare category:</span>
+                                    <p className="text-slate-900 font-semibold text-sm">
+                                        {servicesCount[selectedCategory.id] || 0}{" "}
+                                        {(servicesCount[selectedCategory.id] || 0) === 1 ? "treatment" : "treatments"}
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -401,23 +423,23 @@ export default function ListCategory() {
                             exit={{ scale: 0.8, opacity: 0 }}
                             transition={{ duration: 0.2 }}
                         >
-                            <h2 className="text-lg font-semibold text-gray-800 mb-3">
-                                Confirm Deletion
+                            <h2 className="text-lg font-semibold text-slate-800 mb-3">
+                                Delete skincare category?
                             </h2>
-                            <p className="text-gray-600 mb-5">
-                                Are you sure you want to delete this category?
+                            <p className="text-slate-600 mb-5 text-sm">
+                                This will remove the skincare category from your admin list. Existing treatments will not be deleted, but may appear uncategorized in your menu.
                             </p>
                             <div className="flex justify-center gap-3">
                                 <button
                                     onClick={() => setIsConfirmOpen(false)}
-                                    className="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-700 transition"
+                                    className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
                                     disabled={actionLoading}
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     onClick={confirmDelete}
-                                    className="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition"
+                                    className="px-4 py-2 rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition"
                                     disabled={actionLoading}
                                 >
                                     {actionLoading ? "Deleting..." : "Delete"}

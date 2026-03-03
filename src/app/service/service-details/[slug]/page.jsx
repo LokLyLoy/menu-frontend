@@ -13,20 +13,11 @@ import {
     Star, 
     Clock, 
     CurrencyDollar, 
-    CheckCircle, 
-    Calendar,
-    Share,
-    Heart,
-    Phone,
-    MapPin,
-    Users,
-    Shield,
-    Trophy,
-    Medal,
+    CheckCircle,
     CaretRight,
-    BookmarkSimple
+    Heart,
+    Share
 } from "@phosphor-icons/react";
-
 
 export default function ServiceDetails({ searchParams }) {
     const router = useRouter();
@@ -110,13 +101,19 @@ export default function ServiceDetails({ searchParams }) {
         setIsBookmarked(!isBookmarked);
     };
 
-    const handleBooking = () => {
-        // Implement booking logic here
-        alert("Booking functionality will be implemented soon!");
+    const handleShare = () => {
+        // Implement share logic
+        if (navigator.share) {
+            navigator.share({
+                title: serviceFound?.name,
+                text: serviceFound?.description,
+                url: window.location.href,
+            });
+        }
     };
 
     const tabs = [
-        { id: 'overview', label: 'Overview', icon: Star },
+        { id: 'overview', label: 'Overview', icon: Sparkle },
         { id: 'benefits', label: 'Benefits', icon: CheckCircle },
         { id: 'procedure', label: 'Procedure', icon: Clock }
     ];
@@ -135,151 +132,147 @@ export default function ServiceDetails({ searchParams }) {
 
     if (loading)
         return (
-            <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 flex items-center justify-center">
-                <div className="text-center space-y-4">
-                    <div className="w-12 h-12 mx-auto border-3 border-gray-200 border-t-blue-500 rounded-full animate-spin"></div>
-                    <p className="text-gray-600 font-medium">Loading service details...</p>
+            <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-white flex items-center justify-center">
+                <div className="text-center space-y-3">
+                    <div className="w-10 h-10 mx-auto border-2 border-gray-200 border-t-gray-900 rounded-full animate-spin" />
+                    <p className="text-sm font-medium text-gray-600 tracking-wide">
+                        Loading service details...
+                    </p>
                 </div>
             </div>
         );
 
     if (!serviceFound) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 flex items-center justify-center p-8">
+            <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 flex items-center justify-center p-8">
                 <div className="text-center max-w-md space-y-6">
                     <div className="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center">
                         <Sparkle size={32} className="text-gray-400" />
                     </div>
                     <div className="space-y-2">
-                        <h1 className="text-2xl font-bold text-gray-900">Service Not Found</h1>
-                        <p className="text-gray-600">
-                            The service you're looking for doesn't exist or has been removed.
+                        <h1 className="text-2xl font-bold text-gray-900">Service not found</h1>
+                        <p className="text-gray-600 text-sm">
+                            The service you're looking for doesn't exist or is no longer available.
                         </p>
                     </div>
                     <button
                         onClick={handleBack}
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-full hover:bg-gray-800 transition-colors font-medium shadow-sm"
                     >
-                        <ArrowLeft size={20} /> Back to Services
+                        <ArrowLeft size={20} /> Back to services
                     </button>
                 </div>
             </div>
         );
     }
 
-    const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } };
-    const slideIn = { hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0, transition: { duration: 0.6 } } };
+    const fadeUp = { 
+        hidden: { opacity: 0, y: 20 }, 
+        visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } 
+    };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
-            {/* Header */}
-            <div className="bg-white border-b border-gray-200">
-                <div className="max-w-7xl mx-auto px-6 py-4">
-                    <div className="flex items-center justify-between">
+        <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-white">
+            {/* Simple top bar */}
+            <div className="bg-white/80 border-b border-gray-100 backdrop-blur-sm sticky top-0 z-10">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+                    <button
+                        onClick={handleBack}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
+                    >
+                        <ArrowLeft size={18} /> Back
+                    </button>
+                    <div className="flex items-center gap-2">
                         <button
-                            onClick={handleBack}
-                            className="inline-flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+                            onClick={handleShare}
+                            className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
                         >
-                            <ArrowLeft size={20} /> Back
+                            <Share size={18} />
                         </button>
-                        
-                        
+                        <button
+                            onClick={handleBookmark}
+                            className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
+                        >
+                            <Heart size={18} weight={isBookmarked ? "fill" : "regular"} className={isBookmarked ? "text-red-500" : ""} />
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <div className="max-w-7xl mx-auto px-6 py-8">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
                 <motion.div
                     initial="hidden"
                     animate="visible"
                     variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
                 >
-                    {/* Service Header */}
-                    <motion.div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-8" variants={fadeUp}>
-                        <div className="flex flex-col lg:flex-row gap-8">
-                            {/* Service Image */}
-                            <div className="lg:w-1/3">
-                                <div className="aspect-square sm:aspect-[2/1] sm:h-24 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-xl flex items-center justify-center">
-                                    <div className="text-center">
-                                        <div className="w-16 h-16 sm:w-6 sm:h-6 mx-auto mb-4 bg-blue-500 rounded-full flex items-center justify-center">
-                                            <Sparkle size={32} className="text-white sm:w-3 sm:h-3" />
-                                        </div>
-                                        <p className="text-gray-600 font-medium text-sm sm:text-xs">Service Preview</p>
-                                    </div>
-                                </div>
-                            </div>
+                    {/* Service Header - Clean and simple */}
+                    <motion.div className="mb-8" variants={fadeUp}>
+                        {/* Category tag */}
+                        {serviceFound.category?.name && (
+                            <span className="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-full mb-4">
+                                {serviceFound.category.name}
+                            </span>
+                        )}
+                        
+                        {/* Title and description */}
+                        <div className="space-y-4">
+                            <h1 className={`text-3xl lg:text-4xl font-semibold text-gray-900 tracking-tight ${serviceNameFont.fontClass}`}>
+                                {serviceFound.name}
+                            </h1>
+                            
+                            <p className={`text-base text-gray-600 leading-relaxed max-w-3xl ${serviceDescFont.fontClass}`}>
+                                {serviceFound.description}
+                            </p>
+                        </div>
 
-                            {/* Service Info */}
-                            <div className="lg:w-2/3 space-y-6">
-                                <div>
-                                    <div className="flex items-center gap-2 mb-3">
-                                        <span className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-medium rounded-full">
-                                            {serviceFound.category?.name || "Service"}
+                        {/* Pricing and Duration - Simple row */}
+                        <div className="flex flex-wrap items-center gap-6 mt-6 pt-6 border-t border-gray-100">
+                            <div className="flex items-center gap-3">
+                                {serviceFound.discount_price ? (
+                                    <>
+                                        <span className="text-2xl font-semibold text-gray-900">
+                                            ${serviceFound.discount_price}
                                         </span>
-                                        
-                                    </div>
-                                    
-                                    <h1 className={`text-3xl lg:text-4xl font-bold text-gray-900 mb-4 ${serviceNameFont.fontClass}`}>
-                                        {serviceFound.name}
-                                    </h1>
-                                    
-                                    <p className={`text-lg text-gray-600 leading-relaxed ${serviceDescFont.fontClass}`}>
-                                        {serviceFound.description}
-                                    </p>
-                                </div>
-
-                                {/* Pricing */}
-                                <div className="flex items-center gap-4">
-                                    {serviceFound.discount_price ? (
-                                        <>
-                                            <span className="text-2xl text-gray-400 line-through">
-                                                ${serviceFound.full_price}
-                                            </span>
-                                            <span className="text-3xl font-bold text-green-600">
-                                                ${serviceFound.discount_price}
-                                            </span>
-                                            <span className="px-2 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded">
-                                                Save ${serviceFound.full_price - serviceFound.discount_price}
-                                            </span>
-                                        </>
-                                    ) : (
-                                        <span className="text-3xl font-bold text-gray-900">
+                                        <span className="text-lg text-gray-400 line-through">
                                             ${serviceFound.full_price}
                                         </span>
-                                    )}
-                                </div>
-
-                                {/* Service Info */}
-                                <div className="flex items-center gap-6 text-sm text-gray-600">
-                                    <div className="flex items-center gap-2">
-                                        <Clock size={16} />
-                                        <span className={serviceDurationFont.fontClass}>{serviceFound.duration || "60 minutes"}</span>
-                                    </div>
-                                    
-                                </div>
+                                        <span className="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded-md">
+                                            Save ${serviceFound.full_price - serviceFound.discount_price}
+                                        </span>
+                                    </>
+                                ) : (
+                                    <span className="text-2xl font-semibold text-gray-900">
+                                        ${serviceFound.full_price}
+                                    </span>
+                                )}
+                            </div>
+                            
+                            <div className="flex items-center gap-2 text-gray-500">
+                                <Clock size={18} />
+                                <span className={serviceDurationFont.fontClass}>{serviceFound.duration || "60 min"}</span>
                             </div>
                         </div>
                     </motion.div>
 
-                    {/* Service Details Tabs */}
-                    {serviceFound.benefits && serviceFound.procedure && (
-                        <motion.div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden" variants={fadeUp}>
-                            {/* Tab Navigation */}
-                            <div className="border-b border-gray-200">
-                                <nav className="flex overflow-x-auto scrollbar-hide">
+                    {/* Service Details Tabs - Scrollable navigation */}
+                    {(serviceFound.benefits || serviceFound.procedure) && (
+                        <motion.div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-12" variants={fadeUp}>
+                            {/* Scrollable Tab Navigation */}
+                            <div className="border-b border-gray-100 overflow-x-auto scrollbar-hide">
+                                <nav className="flex min-w-max">
                                     {tabs.map((tab) => {
                                         const Icon = tab.icon;
                                         return (
                                             <button
                                                 key={tab.id}
                                                 onClick={() => setActiveTab(tab.id)}
-                                                className={`flex-shrink-0 flex items-center justify-center gap-2 px-6 py-4 font-medium transition-colors whitespace-nowrap ${
+                                                className={`flex items-center justify-center gap-2 px-6 py-4 text-sm font-medium transition-colors whitespace-nowrap ${
                                                     activeTab === tab.id
-                                                        ? 'text-blue-600 border-b-2 border-blue-600 bg-blue-50'
+                                                        ? 'text-gray-900 border-b-2 border-gray-900 bg-gray-50'
                                                         : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
                                                 }`}
                                             >
-                                                <Icon size={20} />
+                                                <Icon size={18} />
                                                 {tab.label}
                                             </button>
                                         );
@@ -291,68 +284,75 @@ export default function ServiceDetails({ searchParams }) {
                             <div className="p-8">
                                 {activeTab === 'overview' && (
                                     <div className="space-y-6">
-                                        <div className="grid md:grid-cols-2 gap-6">
+                                        <div className="grid md:grid-cols-2 gap-4">
                                             <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
-                                                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                                                    <Clock size={24} className="text-blue-600" />
-                                                </div>
+                                                <Clock size={20} className="text-gray-600" />
                                                 <div>
-                                                    <h3 className="font-semibold text-gray-900">Duration</h3>
-                                                    <p className={`text-gray-600 ${serviceDurationFont.fontClass}`}>{serviceFound.duration || "60 minutes"}</p>
+                                                    <p className="text-sm text-gray-500">Duration</p>
+                                                    <p className={`font-medium text-gray-900 ${serviceDurationFont.fontClass}`}>
+                                                        {serviceFound.duration || "60 minutes"}
+                                                    </p>
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
-                                                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                                                    <CurrencyDollar size={24} className="text-green-600" />
-                                                </div>
+                                                <CurrencyDollar size={20} className="text-gray-600" />
                                                 <div>
-                                                    <h3 className="font-semibold text-gray-900">Price</h3>
-                                                    <p className="text-gray-600">
+                                                    <p className="text-sm text-gray-500">Price</p>
+                                                    <p className="font-medium text-gray-900">
                                                         {serviceFound.discount_price ? (
                                                             <>
-                                                                <span className="text-green-600 font-semibold">${serviceFound.discount_price}</span>
-                                                                <span className="text-gray-400 line-through ml-2">${serviceFound.full_price}</span>
+                                                                ${serviceFound.discount_price}
+                                                                <span className="text-sm text-gray-400 line-through ml-2">${serviceFound.full_price}</span>
                                                             </>
                                                         ) : (
-                                                            <span className="font-semibold">${serviceFound.full_price}</span>
+                                                            `$${serviceFound.full_price}`
                                                         )}
                                                     </p>
                                                 </div>
                                             </div>
                                         </div>
+                                        
+                                        {/* Additional overview content could go here */}
+                                        {serviceFound.short_description && (
+                                            <div className="p-4 bg-gray-50 rounded-lg">
+                                                <p className={`text-gray-700 ${getFontClass(serviceFound.short_description)}`}>
+                                                    {serviceFound.short_description}
+                                                </p>
+                                            </div>
+                                        )}
                                     </div>
                                 )}
 
-                                {activeTab === 'benefits' && (
+                                {activeTab === 'benefits' && serviceFound.benefits && (
                                     <div className="space-y-4">
-                                        <h3 className="text-xl font-semibold text-gray-900 mb-4 font-khmer">អត្ថប្រយោជន៍ | Benefits</h3>
+                                        <h3 className="text-lg font-medium text-gray-900 mb-4">Benefits</h3>
                                         <div className="grid gap-3">
                                             {(Array.isArray(serviceFound.benefits) 
                                                 ? serviceFound.benefits 
-                                                : serviceFound.benefits ? serviceFound.benefits.split(", ") : []
+                                                : serviceFound.benefits.split(", ")
                                             ).map((benefit, idx) => (
-                                                <div key={idx} className="flex items-start gap-3 p-4 bg-green-50 rounded-lg border border-green-200">
-                                                    <CheckCircle size={20} className="text-green-600 mt-0.5 flex-shrink-0" weight="fill" />
-                                                    <p className={`text-gray-800 ${getFontClass(benefit)}`}>{benefit}</p>
+                                                <div key={idx} className="flex items-start gap-3 p-4 bg-green-50 rounded-lg">
+                                                    <CheckCircle size={18} className="text-green-600 mt-0.5 flex-shrink-0" weight="fill" />
+                                                    <p className={`text-gray-700 ${getFontClass(benefit)}`}>{benefit}</p>
                                                 </div>
                                             ))}
                                         </div>
                                     </div>
                                 )}
 
-                                {activeTab === 'procedure' && (
+                                {activeTab === 'procedure' && serviceFound.procedure && (
                                     <div className="space-y-4">
-                                        <h3 className="text-xl font-semibold text-gray-900 mb-4 font-khmer">របៀបធ្វើ | Procedure</h3>
+                                        <h3 className="text-lg font-medium text-gray-900 mb-4">Procedure</h3>
                                         <div className="space-y-3">
                                             {(Array.isArray(serviceFound.procedure) 
                                                 ? serviceFound.procedure 
-                                                : serviceFound.procedure ? serviceFound.procedure.split(", ") : []
+                                                : serviceFound.procedure.split(", ")
                                             ).map((step, idx) => (
-                                                <div key={idx} className="flex items-start gap-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                                                    <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-semibold text-sm flex-shrink-0">
+                                                <div key={idx} className="flex items-start gap-4 p-4 bg-gray-50 rounded-lg">
+                                                    <div className="w-7 h-7 bg-gray-200 text-gray-700 rounded-full flex items-center justify-center font-medium text-sm flex-shrink-0">
                                                         {idx + 1}
                                                     </div>
-                                                    <p className={`text-gray-800 ${getFontClass(step)}`}>{step}</p>
+                                                    <p className={`text-gray-700 ${getFontClass(step)}`}>{step}</p>
                                                 </div>
                                             ))}
                                         </div>
@@ -362,62 +362,48 @@ export default function ServiceDetails({ searchParams }) {
                         </motion.div>
                     )}
 
-                    {/* Related Services */}
+                    {/* Related Services - Clean cards */}
                     {relatedServices.length > 0 && (
-                        <motion.div className="mt-8" variants={fadeUp}>
-                            <div className="flex items-center justify-between mb-6">
-                                <h2 className="text-2xl font-bold text-gray-900">Related Services</h2>
-                                <span className="text-sm text-gray-500">{relatedServices.length} services</span>
-                            </div>
+                        <motion.div variants={fadeUp}>
+                            <h2 className="text-xl font-semibold text-gray-900 mb-6">Related Services</h2>
                             
                             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {currentRelatedServices.map((item) => (
                                     <motion.div
                                         key={item.id}
                                         whileHover={{ y: -4 }}
-                                        className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-all duration-300 cursor-pointer group"
+                                        className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-all duration-300 cursor-pointer group"
                                         onClick={() => handleRelatedClick(item)}
                                     >
-                                        <div className="flex items-start gap-4">
-                                            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                                                <Sparkle size={20} className="text-blue-600" />
+                                        <div className="space-y-3">
+                                            <h3 className="font-medium text-gray-900 group-hover:text-gray-700 transition-colors line-clamp-1">
+                                                {item.name}
+                                            </h3>
+                                            
+                                            <div className="flex items-center gap-2">
+                                                {item.discount_price ? (
+                                                    <>
+                                                        <span className="text-sm text-gray-400 line-through">
+                                                            ${item.full_price}
+                                                        </span>
+                                                        <span className="font-medium text-green-600">
+                                                            ${item.discount_price}
+                                                        </span>
+                                                    </>
+                                                ) : (
+                                                    <span className="font-medium text-gray-900">${item.full_price}</span>
+                                                )}
                                             </div>
                                             
-                                            <div className="flex-1 min-w-0">
-                                                <h3 className="font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
-                                                    {item.name}
-                                                </h3>
-                                                
-                                                <div className="flex items-center gap-2 mb-3">
-                                                    {item.discount_price ? (
-                                                        <>
-                                                            <span className="text-sm text-gray-400 line-through">
-                                                                ${item.full_price}
-                                                            </span>
-                                                            <span className="font-semibold text-green-600">
-                                                                ${item.discount_price}
-                                                            </span>
-                                                        </>
-                                                    ) : (
-                                                        <span className="font-semibold text-gray-900">${item.full_price}</span>
-                                                    )}
-                                                </div>
-                                                
-                                                <p className={`text-sm text-gray-600 line-clamp-2 mb-4 ${getFontClass(item.description)}`}>
-                                                    {item.description}
-                                                </p>
-                                                
-                                                <div className="flex items-center justify-between">
-                                                    <span className="text-xs text-gray-500">View Details</span>
-                                                    <CaretRight size={16} className="text-gray-400 group-hover:text-blue-500 group-hover:translate-x-1 transition-all" />
-                                                </div>
-                                            </div>
+                                            <p className={`text-sm text-gray-600 line-clamp-2 ${getFontClass(item.description)}`}>
+                                                {item.description}
+                                            </p>
                                         </div>
                                     </motion.div>
                                 ))}
                             </div>
 
-                            {/* Pagination for Related Services */}
+                            {/* Pagination */}
                             {totalRelatedPages > 1 && (
                                 <div className="mt-8">
                                     <Pagination

@@ -99,7 +99,7 @@ export default function AddCategoryPage() {
     };
 
     return (
-        <div className="flex min-h-screen bg-gray-50">
+        <div className="flex min-h-screen bg-gradient-to-br from-pink-50/60 via-white to-slate-50">
             <main className="flex-1 p-6 lg:p-8">
                 <div className="max-w-7xl mx-auto">
                     {/* Header */}
@@ -112,25 +112,28 @@ export default function AddCategoryPage() {
                         <div className="flex items-center space-x-4">
                             <Link
                                 href="/admin/list-category"
-                                className="p-2 rounded-lg bg-white shadow-sm hover:shadow-md transition-shadow duration-200 border border-gray-200"
+                                className="p-2 rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow duration-200 border border-pink-100"
                             >
-                                <ArrowLeft className="h-5 w-5 text-gray-600" />
+                                <ArrowLeft className="h-5 w-5 text-slate-600" />
                             </Link>
                             <div>
-                                <h1 className="text-3xl font-bold text-gray-900">
-                                    Add New Category
+                                <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-pink-500">
+                                    Skincare categories
+                                </p>
+                                <h1 className="text-3xl font-semibold text-slate-900 mt-1">
+                                    Add new treatment category
                                 </h1>
-                                <p className="text-gray-500 mt-1">
-                                    Add categories to your system
+                                <p className="text-slate-500 mt-1 text-sm">
+                                    Group facials, peels and advanced treatments into clear menu sections.
                                 </p>
                             </div>
                         </div>
 
-                        <div className="hidden md:flex items-center space-x-2 text-sm text-gray-500 bg-white px-4 py-2 rounded-xl shadow-sm border border-gray-200">
-                            <PlusCircle className="h-4 w-4 text-gray-500" />
+                        <div className="hidden md:flex items-center space-x-2 text-xs text-slate-500 bg-white/90 px-4 py-2 rounded-full shadow-sm border border-pink-100">
+                            <PlusCircle className="h-4 w-4 text-pink-500" />
                             <span>
                                 Total categories:{" "}
-                                <strong>{categories.length}</strong>
+                                <strong className="text-slate-800">{categories.length}</strong>
                             </span>
                         </div>
                     </motion.div>
@@ -140,33 +143,33 @@ export default function AddCategoryPage() {
                         {/* Form Section */}
                         <motion.div variants={container} initial="hidden" animate="visible">
                             <motion.div
-                                className="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden"
+                                className="bg-white/95 rounded-2xl shadow-md shadow-pink-50 border border-pink-50 overflow-hidden"
                                 variants={fadeUp}
                             >
-                                <div className="bg-gray-100 p-5">
-                                    <h2 className="text-lg font-semibold text-gray-800 flex items-center">
-                                        <PlusCircle className="h-5 w-5 mr-2 text-gray-600" />
-                                        Category Details
+                                <div className="bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50 p-5 border-b border-pink-100/70">
+                                    <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                                        <PlusCircle className="h-5 w-5 text-pink-600" />
+                                        Category details
                                     </h2>
                                 </div>
 
                                 <form onSubmit={handleAddCategory} className="p-6 space-y-6">
                                     {error && (
-                                        <p className="text-red-500 text-sm bg-red-50 p-2 rounded-lg">
+                                        <p className="text-sm text-rose-700 bg-rose-50 border border-rose-200 p-2 rounded-lg">
                                             {error}
                                         </p>
                                     )}
 
                                     {/* Category Name */}
                                     <div className="space-y-2">
-                                        <label className="font-semibold text-gray-700 flex items-center">
-                                            <Layers className="h-4 w-4 mr-2 text-gray-500" />
-                                            Category Name
+                                        <label className="font-semibold text-slate-800 flex items-center text-sm">
+                                            <Layers className="h-4 w-4 mr-2 text-pink-500" />
+                                            Category name
                                         </label>
                                         <input
                                             type="text"
-                                            className={`w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-gray-300 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white ${categoryNameFont}`}
-                                            placeholder="Enter category name"
+                                            className={`w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-pink-400 focus:border-pink-300 transition-all duration-200 bg-white/90 ${categoryNameFont}`}
+                                            placeholder="e.g. Advanced facials"
                                             value={categoryName}
                                             onChange={(e) => setCategoryName(e.target.value)}
                                             required
@@ -175,12 +178,12 @@ export default function AddCategoryPage() {
 
                                     {/* Description */}
                                     <div className="space-y-2">
-                                        <label className="font-semibold text-gray-700 flex items-center">
-                                            <FileText className="h-4 w-4 mr-2 text-gray-500" />
+                                        <label className="font-semibold text-slate-800 flex items-center text-sm">
+                                            <FileText className="h-4 w-4 mr-2 text-pink-500" />
                                             Description
                                         </label>
                                         <textarea
-                                            className={`w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-gray-300 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white resize-none ${descriptionFont}`}
+                                            className={`w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-pink-400 focus:border-pink-300 transition-all duration-200 bg-white/90 resize-none ${descriptionFont}`}
                                             value={description}
                                             onChange={(e) => setDescription(e.target.value)}
                                             rows={4}
@@ -190,13 +193,13 @@ export default function AddCategoryPage() {
 
                                     {/* Icon Input */}
                                     <div className="space-y-2">
-                                        <label className="font-semibold text-gray-700 flex items-center">
-                                            <ImageIcon className="h-4 w-4 mr-2 text-gray-500" />
+                                        <label className="font-semibold text-slate-800 flex items-center text-sm">
+                                            <ImageIcon className="h-4 w-4 mr-2 text-pink-500" />
                                             Icon URL (optional)
                                         </label>
                                         <input
                                             type="text"
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-gray-300 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-pink-400 focus:border-pink-300 transition-all duration-200 bg-white/90"
                                             placeholder="e.g. https://cdn.example.com/icon.png"
                                             value={icon}
                                             onChange={(e) => setIcon(e.target.value)}
@@ -206,26 +209,26 @@ export default function AddCategoryPage() {
                                     {/* Submit Button */}
                                     <motion.button
                                         type="submit"
-                                        className="w-full bg-gray-800 text-white py-3 rounded-xl font-semibold shadow hover:shadow-md transform hover:scale-[1.02] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="w-full bg-slate-900 text-white py-3 rounded-xl font-semibold shadow-sm hover:shadow-md transform hover:scale-[1.02] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-pink-600"
                                         disabled={isSubmitting}
                                     >
-                                        {isSubmitting ? "Adding Category..." : "Add Category"}
+                                        {isSubmitting ? "Adding category…" : "Add category"}
                                     </motion.button>
                                 </form>
                             </motion.div>
                         </motion.div>
 
-                        {/* ✅ Live Preview Section */}
+                        {/* Live Preview Section */}
                         <motion.div variants={container} initial="hidden" animate="visible">
                             <motion.div
-                                className="bg-white rounded-2xl shadow-md border border-gray-200 p-6 space-y-5"
+                                className="bg-white/95 rounded-2xl shadow-md border border-pink-50 p-6 space-y-5"
                                 variants={fadeUp}
                             >
-                                <h2 className="text-lg font-semibold text-gray-800 flex items-center">
-                                    <Layers className="h-5 w-5 mr-2 text-gray-500" /> Live Preview
+                                <h2 className="text-lg font-semibold text-slate-900 flex items-center">
+                                    <Layers className="h-5 w-5 mr-2 text-pink-500" /> Live preview
                                 </h2>
 
-                                <div className="border border-gray-200 rounded-xl p-6 bg-gray-50 transition-all duration-300 hover:shadow-sm">
+                                <div className="border border-pink-100 rounded-2xl p-6 bg-pink-50/40 transition-all duration-300 hover:shadow-md">
                                     {categoryName ? (
                                         <>
                                             {icon ? (

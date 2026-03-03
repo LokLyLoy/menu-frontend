@@ -86,27 +86,37 @@ export default function CategoryDetailsPage() {
     };
 
     if (loading) {
-        return <p className="p-10 text-center text-gray-500">Loading services...</p>;
+        return (
+            <div className="min-h-screen bg-gradient-to-b from-pink-50/60 via-white to-white flex items-center justify-center">
+                <div className="flex flex-col items-center gap-3">
+                    <span className="h-9 w-9 rounded-full border-2 border-pink-200 border-t-pink-500 animate-spin" />
+                    <p className="text-sm font-medium text-gray-500 tracking-wide">
+                        Preparing your skincare treatments…
+                    </p>
+                </div>
+            </div>
+        );
     }
 
     if (!category) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 flex items-center justify-center p-8">
+            <div className="min-h-screen bg-gradient-to-br from-pink-50/60 via-white to-slate-50 flex items-center justify-center p-8">
                 <div className="text-center max-w-md space-y-6">
-                    <div className="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center">
-                        <Layers size={32} className="text-gray-400" />
+                    <div className="w-20 h-20 mx-auto bg-pink-50 rounded-full flex items-center justify-center border border-pink-100">
+                        <Layers size={32} className="text-pink-300" />
                     </div>
                     <div className="space-y-2">
-                        <h1 className="text-2xl font-bold text-gray-900">Category Not Found</h1>
-                        <p className="text-gray-600">
-                            The category you're looking for doesn't exist or has been removed.
+                        <h1 className="text-2xl font-bold text-slate-900">Skincare category not found</h1>
+                        <p className="text-slate-600 text-sm">
+                            The treatment category you are looking for doesn&apos;t exist, has been
+                            renamed, or is no longer part of the online menu.
                         </p>
                     </div>
                     <button
                         onClick={handleBack}
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-full hover:bg-pink-600 transition-colors font-medium shadow-sm"
                     >
-                        <ArrowLeft size={20} /> Back to Homepage
+                        <ArrowLeft size={20} /> Back to skincare menu
                     </button>
                 </div>
             </div>
@@ -114,39 +124,54 @@ export default function CategoryDetailsPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-pink-50 via-white to-white">
-            {/* Header */}
-            <div className="bg-white border-b border-gray-200">
-                <div className="max-w-7xl mx-auto px-6 py-4">
-                    <div className="flex items-center justify-between">
-                        <button
-                            onClick={handleBack}
-                            className="inline-flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
-                        >
-                            <ArrowLeft size={20} /> Back
-                        </button>
-                    </div>
+        <div className="min-h-screen bg-gradient-to-b from-pink-50/60 via-white to-white">
+            {/* Top bar */}
+            <div className="bg-white/80 border-b border-pink-50/80 backdrop-blur-sm">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+                    <button
+                        onClick={handleBack}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-full border border-slate-100 transition-colors"
+                    >
+                        <ArrowLeft size={18} /> Back to all categories
+                    </button>
+                    <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        Online skincare menu
+                    </span>
                 </div>
             </div>
 
-            <div className="max-w-5xl mx-auto p-6">
-                {/* Header */}
-                <div className="flex items-center gap-4 mb-10">
-                    <div className="w-16 h-16 bg-white shadow-md rounded-2xl flex items-center justify-center">
-                        {category.icon}
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+                {/* Category hero */}
+                <section className="mb-10">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div className="w-18 h-18 sm:w-20 sm:h-20 bg-white shadow-md shadow-pink-50 rounded-3xl flex items-center justify-center border border-pink-100/70">
+                            {category.icon}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                            <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-pink-500 mb-1">
+                                Skincare category
+                            </p>
+                            <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
+                                <AutoFont text={category.name} />
+                            </h1>
+                            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-pink-50 px-3 py-1 text-pink-700 font-medium border border-pink-100">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
+                                    {category.items.length}{" "}
+                                    {category.items.length === 1 ? "treatment" : "treatments"} in
+                                    this category
+                                </span>
+                                <span className="inline-flex items-center rounded-full bg-slate-50 px-3 py-1 text-slate-500 border border-slate-100">
+                                    Perfect for curated facial and skin concern menus
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <h1 className="text-4xl font-bold text-gray-900">
-                            <AutoFont text={category.name} />
-                        </h1>
-                        <p className="text-gray-500 mt-1">
-                            {category.items.length} {category.items.length === 1 ? "Treatment" : "Treatments"} Available
-                        </p>
-                    </div>
-                </div>
+                </section>
 
                 {/* Services List */}
-                <div className="grid gap-4">
+                <section className="space-y-4">
                     {category.items.map((item, idx) => {
                         const serviceSlug = generateSlug(item.name);
 
@@ -154,45 +179,49 @@ export default function CategoryDetailsPage() {
                             <Link
                                 key={idx}
                                 href={`/service/service-details/${serviceSlug}`}
-                                className="block"
+                                className="block group"
                             >
-                                <div className="flex justify-between items-start bg-white rounded-xl shadow hover:shadow-lg border border-gray-100 p-5 transition-all duration-300 hover:bg-gray-50">
-                                    <div>
-                                        <h2 className="text-lg font-semibold text-gray-900">
+                                <div className="flex justify-between items-start gap-4 bg-white/90 rounded-2xl shadow-sm shadow-pink-50 border border-pink-50 p-5 sm:p-6 transition-all duration-300 group-hover:shadow-xl group-hover:shadow-pink-100/70 group-hover:-translate-y-1">
+                                    <div className="flex-1 min-w-0">
+                                        <h2 className="text-base sm:text-lg font-semibold text-slate-900">
                                             <AutoFont text={item.name} />
                                         </h2>
                                         {item.featured && (
-                                            <span className="mt-1 inline-block text-[11px] px-2 py-0.5 rounded-full bg-pink-100 text-pink-600 font-semibold uppercase tracking-wide">
-                        Popular
-                      </span>
+                                            <span className="mt-1 inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-pink-50 text-pink-600 font-semibold uppercase tracking-wide border border-pink-100">
+                                                <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
+                                                Signature treatment
+                                            </span>
                                         )}
                                         {item.description && (
-                                            <p className="text-gray-500 text-sm mt-2">
+                                            <p className="text-slate-500 text-xs sm:text-sm mt-2 leading-relaxed line-clamp-3">
                                                 <SmartText text={item.description} />
                                             </p>
                                         )}
                                     </div>
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex flex-col items-end shrink-0">
                                         {item.discount_price ? (
                                             <>
-                                                <span className="text-gray-400 line-through text-sm font-medium">
+                                                <span className="text-xs text-slate-400 line-through">
                                                     ${item.full_price}
                                                 </span>
-                                                <span className="text-lg font-bold text-gray-900">
+                                                <span className="text-lg font-semibold text-slate-900">
                                                     ${item.discount_price}
                                                 </span>
                                             </>
                                         ) : (
-                                            <span className="text-lg font-bold text-gray-900">
+                                            <span className="text-lg font-semibold text-slate-900">
                                                 ${item.full_price}
                                             </span>
                                         )}
+                                        <span className="mt-1 text-[10px] text-slate-400">
+                                            Tap for full treatment details
+                                        </span>
                                     </div>
                                 </div>
                             </Link>
                         );
                     })}
-                </div>
+                </section>
             </div>
         </div>
     );

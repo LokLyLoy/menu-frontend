@@ -86,29 +86,29 @@ const TopBar = () => {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className={`sticky top-0 z-50 transition-all duration-300 ${
                 scrolled
-                    ? "bg-gradient-to-r from-rose-50 to-white/95 backdrop-blur-lg shadow-lg"
-                    : "bg-white shadow-sm"
+                    ? "bg-white border-b border-black/10"
+                    : "bg-white border-b border-gray-200"
             }`}
         >
             <div className="container mx-auto px-4 lg:px-8">
                 {/* Top Info Bar */}
-                <div className="hidden md:flex items-center justify-between text-sm text-gray-700 pb-3 border-b border-gray-200/50">
+                <div className="hidden md:flex items-center justify-between text-sm text-black/70 pb-3 border-b border-black/10">
                     <div className="flex items-center space-x-6">
                         <div className="flex items-center space-x-2">
-                            <MapPin size={18} className="text-rose-500" />
+                            <MapPin size={18} className="text-black/60" />
                             <span className="font-medium">88 Veng Sreng Blvd, Phnom Penh</span>
                         </div>
                         <div className="flex items-center space-x-2">
-                            <Clock size={18} className="text-rose-500" />
+                            <Clock size={18} className="text-black/60" />
                             <span className="font-medium">Open Today: 9:00 AM - 7:00 PM</span>
                         </div>
                     </div>
 
                     {/* Social Media */}
-                    <div className="flex items-center space-x-4 text-gray-600">
-                        <Link href="https://www.facebook.com/profile.php?id=100071051946830" target="_blank" className="hover:text-rose-500 transition-colors"><FaFacebook size={20} /></Link>
-                        <Link href="https://www.instagram.com/pnv_dr.tevy/" target="_blank" className="hover:text-rose-500 transition-colors"><FaInstagram size={20} /></Link>
-                        <Link href="https://www.tiktok.com/" target="_blank" className="hover:text-rose-500 transition-colors"><FaTiktok size={20} /></Link>
+                    <div className="flex items-center space-x-4 text-black/60">
+                        <Link href="https://www.facebook.com/profile.php?id=100071051946830" target="_blank" className="hover:text-black transition-colors"><FaFacebook size={20} /></Link>
+                        <Link href="https://www.instagram.com/pnv_dr.tevy/" target="_blank" className="hover:text-black transition-colors"><FaInstagram size={20} /></Link>
+                        <Link href="https://www.tiktok.com/" target="_blank" className="hover:text-black transition-colors"><FaTiktok size={20} /></Link>
                     </div>
                 </div>
 
@@ -133,15 +133,15 @@ const TopBar = () => {
                 </div>
 
                 {/* Navigation Menu Container */}
-                <div className="border-t border-gray-200/50 bg-gray-50/30 py-2">
+                <div className="border-t border-black/10 bg-white py-2">
                     <div className="flex items-center">
                         {/* Left Scroll Button */}
                         {canScrollLeft && (
                             <button
                                 onClick={() => scrollCategories('left')}
-                                className="flex-shrink-0 bg-white/90 backdrop-blur-sm rounded-full p-2 shadow-lg hover:bg-white transition-all duration-200 hover:shadow-xl border border-gray-200 mr-2"
+                                className="flex-shrink-0 bg-white rounded-full p-2 shadow-md hover:bg-gray-50 transition-all duration-200 border border-black/10 mr-2"
                             >
-                                <ChevronLeft size={20} className="text-gray-600" />
+                                <ChevronLeft size={20} className="text-black/60" />
                             </button>
                         )}
                         
@@ -158,10 +158,10 @@ const TopBar = () => {
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.1 * i, duration: 0.3 }}
-                                    className="relative text-sm md:text-base font-semibold text-gray-700 hover:text-rose-600 transition-all duration-200 group whitespace-nowrap flex-shrink-0 px-4 md:px-5 py-2.5 rounded-lg hover:bg-white hover:shadow-md border border-gray-200/50 hover:border-rose-300"
+                                    className="relative text-sm md:text-base font-semibold text-black/70 hover:text-black transition-all duration-200 group whitespace-nowrap flex-shrink-0 px-4 md:px-5 py-2.5 hover:bg-gray-50 border border-black/10"
                                 >
                                     {cat.name}
-                                    <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-rose-500 transition-all duration-300 group-hover:w-3/4" />
+                                    <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-3/4" />
                                 </motion.button>
                             ))}
                         </div>
@@ -170,9 +170,9 @@ const TopBar = () => {
                         {canScrollRight && (
                             <button
                                 onClick={() => scrollCategories('right')}
-                                className="flex-shrink-0 bg-white/90 backdrop-blur-sm rounded-full p-2 shadow-lg hover:bg-white transition-all duration-200 hover:shadow-xl border border-gray-200 ml-2"
+                                className="flex-shrink-0 bg-white rounded-full p-2 shadow-md hover:bg-gray-50 transition-all duration-200 border border-black/10 ml-2"
                             >
-                                <ChevronRight size={20} className="text-gray-600" />
+                                <ChevronRight size={20} className="text-black/60" />
                             </button>
                         )}
                     </div>
